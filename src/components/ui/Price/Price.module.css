@@ -1,0 +1,48 @@
+.price {
+  display: flex;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.stacked {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.inline {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.compare {
+  text-decoration-thickness: 1px;
+}
+
+/* Product cards */
+.card .compare {
+  color: var(--color-compare-at);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-regular);
+}
+
+.card .current {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-regular);
+}
+
+/* Review panel */
+.summary .compare {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+}
+
+.summary .current {
+  color: var(--color-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}

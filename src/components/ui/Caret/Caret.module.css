@@ -1,0 +1,10 @@
+.caret {
+  width: 9px;
+  height: 6px;
+  flex-shrink: 0;
+  transition: transform var(--duration-base) var(--ease-standard);
+}
+
+.up {
+  transform: rotate(180deg);
+}

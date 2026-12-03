@@ -1,0 +1,127 @@
+.step {
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-lg);
+  transition: background-color var(--duration-base) var(--ease-standard);
+}
+
+.open {
+  background: var(--color-paper);
+}
+
+.eyebrow {
+  padding: var(--space-2) 0 6px;
+  border-bottom: 1px solid var(--color-divider);
+  color: var(--color-text-secondary);
+  font-family: 'Gilroy-Medium', var(--font-family-base);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+  font-size: inherit;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 62px;
+  padding: var(--space-3) 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-divider);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.open .header {
+  border-bottom-color: transparent;
+}
+
+.header:focus-visible {
+  border-radius: var(--radius-sm);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: var(--space-1);
+  color: var(--color-primary);
+}
+
+.count {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+/* Desktop/tablet: the count is only shown on the expanded step (per design). */
+@media (min-width: 768px) {
+  .step:not(.open) .count {
+    display: none;
+  }
+}
+
+/* ---------- Animated collapse (grid-rows 0fr -> 1fr) ---------- */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-base) var(--ease-standard);
+}
+
+.panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0s linear var(--duration-base);
+}
+
+.panel[data-open='true'] .panelInner {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.content {
+  padding-bottom: var(--space-5);
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-5);
+}
+
+@media (max-width: 767.98px) {
+  .title {
+    font-size: var(--font-size-xl);
+  }
+
+  .header {
+    min-height: 54px;
+  }
+}

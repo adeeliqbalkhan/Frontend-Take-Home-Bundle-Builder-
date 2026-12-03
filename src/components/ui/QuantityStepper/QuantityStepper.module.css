@@ -1,0 +1,72 @@
+.stepper {
+  --stepper-button: 22px;
+  --stepper-gap: 10px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--stepper-gap);
+  flex-shrink: 0;
+}
+
+.sm {
+  --stepper-button: 20px;
+  --stepper-gap: 9px;
+}
+
+.button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--stepper-button);
+  height: var(--stepper-button);
+  padding: 0;
+  border: 1px solid var(--color-stepper-border);
+  border-radius: var(--radius-xs);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.button svg {
+  width: 10px;
+  height: 10px;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.button:active:not(:disabled) {
+  background: var(--color-primary-tint);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  color: var(--color-text-subtle);
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+/* Required / fixed-quantity items (e.g. the Sense Hub) */
+.locked .button:disabled {
+  background: var(--color-disabled-bg);
+  border-color: var(--color-disabled-border);
+  color: var(--color-text-muted);
+}
+
+.value {
+  min-width: 1ch;
+  text-align: center;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.sm .value {
+  font-size: var(--font-size-md);
+}

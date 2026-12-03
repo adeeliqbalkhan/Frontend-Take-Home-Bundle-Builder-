@@ -1,0 +1,184 @@
+/*
+ * The card adapts to the width of its grid cell (container query), not the
+ * viewport: wide cells get the horizontal desktop layout, narrow cells (tablet
+ * row of five, small phones in two columns) get the stacked layout.
+ */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-3);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  transition: border-color var(--duration-base) var(--ease-standard);
+}
+
+.selected {
+  border-color: var(--color-primary-soft);
+}
+
+.badge {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.media {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  padding-top: var(--space-4);
+}
+
+.image {
+  width: 100%;
+  max-width: 120px;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.description {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+.learnMore {
+  color: var(--color-link);
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.learnMore:hover {
+  color: var(--color-primary);
+}
+
+.purchase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+
+/* Inline price in the compact layout */
+.card .price {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.card .price > * {
+  font-size: var(--font-size-md);
+}
+
+.selectButton {
+  min-height: 30px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.selectButton:hover {
+  background: var(--color-primary-tint);
+}
+
+.selectButtonActive,
+.selectButtonActive:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* ---------- Horizontal layout (desktop / wide cells) ---------- */
+@container product-cell (min-width: 320px) {
+  .card {
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-4);
+    min-height: 176px;
+    padding: var(--space-4) var(--space-4) var(--space-3) var(--space-3);
+  }
+
+  .media {
+    min-height: 0;
+    padding-top: 0;
+  }
+
+  .hasBadge .media {
+    padding-top: var(--space-5);
+  }
+
+  .image {
+    max-width: 104px;
+  }
+
+  .body {
+    align-self: stretch;
+  }
+
+  .title {
+    margin-bottom: 6px;
+    font-size: var(--font-size-lg);
+  }
+
+  .description {
+    margin-bottom: var(--space-3);
+    font-size: var(--font-size-sm);
+  }
+
+  .purchase {
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    padding-top: var(--space-3);
+  }
+
+  .card .price {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  .card .price > * {
+    font-size: var(--font-size-lg);
+  }
+}

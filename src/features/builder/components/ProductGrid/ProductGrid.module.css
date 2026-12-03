@@ -1,0 +1,47 @@
+.grid {
+  display: grid;
+  gap: var(--space-3);
+  /* Phones: one wide (horizontal) card per row, two compact cards on larger phones. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr));
+}
+
+.cell {
+  container: product-cell / inline-size;
+  min-width: 0;
+}
+
+@media (max-width: 479.98px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet: products sit side by side in a single row where they fit (design shows five). */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+}
+
+/* Desktop: two columns; an odd last card is centred, as in the design. */
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .cell {
+    grid-column: span 2;
+  }
+
+  .cell:last-child:nth-child(odd) {
+    grid-column: 2 / span 2;
+  }
+}
+
+.empty {
+  padding: var(--space-6) 0;
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-regular);
+  text-align: center;
+}
