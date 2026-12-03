@@ -1,0 +1,9 @@
+.builder {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.builder :global(section) {
+  scroll-margin-top: var(--space-4);
+}
